@@ -9,12 +9,14 @@ filesdir=$1
 searchstr=$2
 
 if [ ! -d "$filesdir" ]; then
-	echo "Directory $filedir does not exists"
+	echo "Directory $filesdir does not exists"
 	exit 1
 fi
 
-x=$(grep -rl  $searchstr $filesdir | wc -l)
-y=$(grep -r  $searchstr $filesdir | wc -l)
+num_files=$(find "$filesdir" -type f | wc -l)
+num_matches=$(grep -r "$searchstr" "$filesdir" 2>/dev/null | wc -l)
 
-echo "The number of files are $x and the number of matching lines are $y"
+echo "The number of files are $num_files and the number of matching lines are $num_matches"
+exit 0
+
 
